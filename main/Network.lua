@@ -1,91 +1,89 @@
--- https://lua.expert/
-local function warn() end
+-- https://lua.expert
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local v1 = nil
-local v2 = nil
-local v3 = nil
-local v4 = nil
-local v5 = nil
-local v6 = nil
-local v7 = nil
+local v1, v2, v3, v4, v5, v6, v7
 local v8 = nil
-local v9 = nil
+local v9
 local _ = {
-	CFrame.Angles(0, 0, 0),
-	CFrame.Angles(1.5707963267948966, 0, 0),
-	CFrame.Angles(0, math.pi, math.pi),
-	CFrame.Angles(-1.5707963267948966, 0, 0),
-	CFrame.Angles(0, math.pi, 1.5707963267948966),
-	CFrame.Angles(0, 1.5707963267948966, 1.5707963267948966),
-	CFrame.Angles(0, 0, 1.5707963267948966),
-	CFrame.Angles(0, -1.5707963267948966, 1.5707963267948966),
-	CFrame.Angles(-1.5707963267948966, -1.5707963267948966, 0),
-	CFrame.Angles(0, -1.5707963267948966, 0),
-	CFrame.Angles(1.5707963267948966, -1.5707963267948966, 0),
-	CFrame.Angles(0, 1.5707963267948966, math.pi),
-	CFrame.Angles(0, -1.5707963267948966, math.pi),
-	CFrame.Angles(0, math.pi, 0),
-	CFrame.Angles(-1.5707963267948966, -3.141592653589793, 0),
-	CFrame.Angles(0, 0, math.pi),
-	CFrame.Angles(1.5707963267948966, math.pi, 0),
-	CFrame.Angles(0, 0, -1.5707963267948966),
-	CFrame.Angles(0, -1.5707963267948966, -1.5707963267948966),
-	CFrame.Angles(0, -3.141592653589793, -1.5707963267948966),
-	CFrame.Angles(0, 1.5707963267948966, -1.5707963267948966),
-	CFrame.Angles(1.5707963267948966, 1.5707963267948966, 0),
-	CFrame.Angles(0, 1.5707963267948966, 0),
-	CFrame.Angles(-1.5707963267948966, 1.5707963267948966, 0)
+    CFrame.Angles(0, 0, 0),
+    CFrame.Angles(1.5707963267948966, 0, 0),
+    CFrame.Angles(0, 3.141592653589793, 3.141592653589793),
+    CFrame.Angles(-1.5707963267948966, 0, 0),
+    CFrame.Angles(0, 3.141592653589793, 1.5707963267948966),
+    CFrame.Angles(0, 1.5707963267948966, 1.5707963267948966),
+    CFrame.Angles(0, 0, 1.5707963267948966),
+    CFrame.Angles(0, -1.5707963267948966, 1.5707963267948966),
+    CFrame.Angles(-1.5707963267948966, -1.5707963267948966, 0),
+    CFrame.Angles(0, -1.5707963267948966, 0),
+    CFrame.Angles(1.5707963267948966, -1.5707963267948966, 0),
+    CFrame.Angles(0, 1.5707963267948966, 3.141592653589793),
+    CFrame.Angles(0, -1.5707963267948966, 3.141592653589793),
+    CFrame.Angles(0, 3.141592653589793, 0),
+    CFrame.Angles(-1.5707963267948966, -3.141592653589793, 0),
+    CFrame.Angles(0, 0, 3.141592653589793),
+    CFrame.Angles(1.5707963267948966, 3.141592653589793, 0),
+    CFrame.Angles(0, 0, -1.5707963267948966),
+    CFrame.Angles(0, -1.5707963267948966, -1.5707963267948966),
+    CFrame.Angles(0, -3.141592653589793, -1.5707963267948966),
+    CFrame.Angles(0, 1.5707963267948966, -1.5707963267948966),
+    CFrame.Angles(1.5707963267948966, 1.5707963267948966, 0),
+    CFrame.Angles(0, 1.5707963267948966, 0),
+    CFrame.Angles(-1.5707963267948966, 1.5707963267948966, 0)
 }
 
-local function alloc(p1) --[[ alloc | Line: 49 | Upvalues: v2 (ref), v3 (ref), v1 (ref), v5 (ref) ]]
-	if v3 < v2 + p1 then
-		while v3 < v2 + p1 do
-			v3 = v3 * 2
-		end
+local function alloc(p1) -- line: 49
+    -- upvalues: v1 (ref), v2 (ref), v3 (ref), v5 (ref)
+    if v2 + p1 > v3 then
+        while v2 + p1 > v3 do
+            v3 *= 2
+        end
 
-		local v12 = buffer.create(v3)
+        local v10 = buffer.create(v3)
 
-		buffer.copy(v12, 0, v1, 0, v2)
-		v1 = v12
-	end
+        buffer.copy(v10, 0, v1, 0, v2)
+        v1 = v10
+    end
 
-	v5 = v2
-	v2 = v2 + p1
+    v5 = v2
+    v2 += p1
 
-	return v5
+    return v5
 end
 
-local function read(p1) --[[ read | Line: 67 | Upvalues: v7 (ref) ]]
-	local v1 = v7
+local function read(p2) -- line: 67
+    -- upvalues: v7 (ref)
+    local v11 = v7
 
-	v7 = v7 + p1
+    v7 += p2
 
-	return v1
+    return v11
 end
 
-local function save() --[[ save | Line: 74 | Upvalues: v1 (ref), v2 (ref), v3 (ref), v4 (ref) ]]
-	return {
-		buff = v1,
-		used = v2,
-		size = v3,
-		inst = v4
-	}
+local function save() -- line: 74
+    -- upvalues: v1 (ref), v2 (ref), v3 (ref), v4 (ref)
+    return {
+        buff = v1,
+        used = v2,
+        size = v3,
+        inst = v4
+    }
 end
 
-local function load(p1) --[[ load | Line: 83 | Upvalues: v1 (ref), v2 (ref), v3 (ref), v4 (ref) ]]
-	v1 = p1.buff
-	v2 = p1.used
-	v3 = p1.size
-	v4 = p1.inst
+local function load(p3) -- line: 83
+    -- upvalues: v1 (ref), v2 (ref), v3 (ref), v4 (ref)
+    v1 = p3.buff
+    v2 = p3.used
+    v3 = p3.size
+    v4 = p3.inst
 end
 
-local function load_empty() --[[ load_empty | Line: 95 | Upvalues: v1 (ref), v2 (ref), v3 (ref), v4 (ref) ]]
-	v1 = buffer.create(64)
-	v2 = 0
-	v3 = 64
-	v4 = {}
+local function load_empty() -- line: 95
+    -- upvalues: v1 (ref), v2 (ref), v3 (ref), v4 (ref)
+    v1 = buffer.create(64)
+    v2 = 0
+    v3 = 64
+    v4 = {}
 end
 
 v1 = buffer.create(64)
@@ -93,1657 +91,1625 @@ v2 = 0
 v3 = 64
 v4 = {}
 
-local t = {}
+local t1 = {}
 
-if not RunService:IsRunning() then
-	local function f10() --[[ Line: 108 ]] end
+if RunService:IsRunning() then
+    if RunService:IsServer() then
+        error("Cannot use the client module on the server!")
+    end
 
-	return table.freeze({
-		SendEvents = f10,
-		EntityDamageEventZap = table.freeze({
-			On = f10
-		}),
-		PickupItemEventZap = table.freeze({
-			On = f10
-		}),
-		ProjectileLaunchZap = table.freeze({
-			On = f10
-		}),
-		ProjectileImpactZap = table.freeze({
-			On = f10
-		}),
-		UpdateMapDataZap = table.freeze({
-			On = f10
-		}),
-		PlaceBlockEventZap = table.freeze({
-			On = f10
-		}),
-		BreakBlockEventZap = table.freeze({
-			On = f10
-		}),
-		EntityHealEventZap = table.freeze({
-			On = f10
-		}),
-		AddMatchEventCountdownZap = table.freeze({
-			On = f10
-		}),
-		KitsUpdateEventZap = table.freeze({
-			On = f10
-		}),
-		FetchMapDataFuncZap = table.freeze({
-			Call = f10
-		})
-	})
+    local v12 = ReplicatedStorage:WaitForChild("ZAP", 10)
+
+    assert(v12, "Timed out waiting for ReplicatedStorage.ZAP")
+
+    local v13 = v12:WaitForChild("ZAP_RELIABLE", 10)
+
+    assert(v13, "Timed out waiting for ReplicatedStorage.ZAP.ZAP_RELIABLE")
+    assert(v13:IsA("RemoteEvent"), "Expected ZAP_RELIABLE to be a RemoteEvent")
+
+    local function SendEvents() -- line: 157
+        -- upvalues: v1 (ref), v2 (ref), v3 (ref), v4 (ref), v13 (copy)
+        if v2 == 0 then
+            return
+        end
+
+        local v14 = buffer.create(v2)
+
+        buffer.copy(v14, 0, v1, 0, v2)
+        v13:FireServer(v14, v4)
+        v1 = buffer.create(64)
+        v2 = 0
+        v3 = 64
+        table.clear(v4)
+    end
+
+    RunService.Heartbeat:Connect(SendEvents)
+
+    local v16 = table.create(11)
+    local v17 = table.create(11)
+    local n1 = 0
+
+    v16[0] = {}
+    v17[0] = {}
+    v16[1] = {}
+    v17[1] = {}
+    v16[2] = {}
+    v17[2] = {}
+    v16[3] = {}
+    v17[3] = {}
+    v16[4] = {}
+    v17[4] = {}
+    v16[5] = {}
+    v17[5] = {}
+    v16[6] = {}
+    v17[6] = {}
+    v16[7] = {}
+    v17[7] = {}
+    v16[8] = {}
+    v17[8] = {}
+    v16[9] = {}
+    v17[9] = {}
+    v17[10] = table.create(255)
+    v13.OnClientEvent:Connect(function(p4, p5) -- line: 197
+        -- upvalues: v6 (ref), v7 (ref), v8 (ref), v9 (ref), v16 (copy), v17 (copy)
+        v6 = p4
+        v8 = p5
+        v7 = 0
+        v9 = 0
+
+        local v18 = buffer.len(p4)
+
+        while v7 < v18 do
+            local v19 = v7
+
+            v7 += 1
+
+            local v20 = buffer.readu8(p4, v19)
+
+            if v20 == 0 then
+                v9 += 1
+
+                local v21 = v8[v9]
+
+                assert(v21 ~= nil)
+                assert(v21:IsA("Model"))
+
+                local v23 = v6
+                local v24 = v7
+
+                v7 += 8
+
+                local v25 = buffer.readf64(v23, v24)
+
+                v23 = v6
+                v24 = v7
+                v7 += 1
+
+                local v26 = buffer.readu8(v23, v24)
+
+                v23 = v6
+                v24 = v7
+                v7 += 1
+
+                local v27, v28
+
+                if buffer.readu8(v23, v24) == 1 then
+                    v24 = v6
+                    v27 = v7
+                    v7 += 4
+                    v23 = buffer.readf32(v24, v27)
+                    v27 = v6
+
+                    local v29 = v7
+
+                    v7 += 4
+                    v24 = buffer.readf32(v27, v29)
+                    v29 = v6
+
+                    local v30 = v7
+
+                    v7 += 4
+                    v27 = buffer.readf32(v29, v30)
+                    v28 = vector.create(v23, v24, v27)
+                end
+
+                v23 = v6
+                v24 = v7
+                v7 += 1
+
+                local v31
+
+                if buffer.readu8(v23, v24) == 1 then
+                    v9 += 1
+                    v31 = v8[v9]
+                    assert(v31 == nil or v31:IsA("Model"))
+                end
+
+                v23 = v6
+                v24 = v7
+                v7 += 1
+
+                local t2
+
+                if buffer.readu8(v23, v24) == 1 then
+                    t2 = {}
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        v23 = v6
+                        v24 = v7
+                        v7 += 8
+                        t2.horizontal = buffer.readf64(v23, v24)
+                    else
+                        t2.horizontal = nil
+                    end
+
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        v23 = v6
+                        v24 = v7
+                        v7 += 8
+                        t2.vertical = buffer.readf64(v23, v24)
+                    else
+                        t2.vertical = nil
+                    end
+
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        v24 = v6
+                        v27 = v7
+                        v7 += 1
+                        t2.disabled = buffer.readu8(v24, v27) == 1
+                    else
+                        t2.disabled = nil
+                    end
+                end
+
+                v23 = v6
+                v24 = v7
+                v7 += 1
+
+                local v34
+
+                if buffer.readu8(v23, v24) == 1 then
+                    v23 = v6
+                    v24 = v7
+                    v7 += 2
+                    v34 = buffer.readu16(v23, v24)
+                end
+
+                v23 = v6
+                v24 = v7
+                v7 += 1
+
+                local v35, t4
+
+                if buffer.readu8(v23, v24) == 1 then
+                    local t5 = {}
+
+                    t4 = t5
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        v23 = v6
+                        v24 = v7
+                        v7 += 2
+                        v35 = buffer.readu16(v23, v24)
+                        v23 = buffer.readstring
+                        v24 = v6
+                        v27 = v7
+                        v7 += v35
+                        t5.itemUsed = v23(v24, v27, v35)
+                    else
+                        t5.itemUsed = nil
+                    end
+
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        v23 = v6
+                        v24 = v7
+                        v7 += 4
+                        t5.swingTimeRatio = buffer.readf32(v23, v24)
+                    else
+                        t5.swingTimeRatio = nil
+                    end
+
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        t5.projectileData = {}
+                        v35 = t5.projectileData
+                        v24 = v6
+                        v27 = v7
+                        v7 += 2
+                        v35.projectileType = buffer.readu16(v24, v27)
+                        v9 += 1
+                        t5.projectileData.projectileModel = v8[v9]
+                        assert(t5.projectileData.projectileModel ~= nil)
+                        v23 = t5.projectileData.projectileModel
+                        assert(v23:IsA("Model"))
+                    else
+                        t5.projectileData = nil
+                    end
+
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        v23 = v6
+                        v24 = v7
+                        v7 += 1
+                        t5.guidedProjectile = buffer.readu8(v23, v24)
+                    else
+                        t5.guidedProjectile = nil
+                    end
+
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        v24 = v6
+                        v27 = v7
+                        v7 += 1
+                        t5.paintBlast = buffer.readu8(v24, v27) == 1
+                    else
+                        t5.paintBlast = nil
+                    end
+
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        v24 = v6
+                        v27 = v7
+                        v7 += 1
+                        t5.pyroBrittleAttack = buffer.readu8(v24, v27) == 1
+                    else
+                        t5.pyroBrittleAttack = nil
+                    end
+
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        v23 = v6
+                        v24 = v7
+                        v7 += 4
+                        t5.chargeRatio = buffer.readf32(v23, v24)
+                    else
+                        t5.chargeRatio = nil
+                    end
+
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        v24 = v6
+                        v27 = v7
+                        v7 += 1
+                        t5.isVoidAttack = buffer.readu8(v24, v27) == 1
+                    else
+                        t5.isVoidAttack = nil
+                    end
+
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        v24 = v6
+                        v27 = v7
+                        v7 += 1
+                        t5.isDoubleHit = buffer.readu8(v24, v27) == 1
+                    else
+                        t5.isDoubleHit = nil
+                    end
+
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        v24 = v6
+                        v27 = v7
+                        v7 += 1
+                        t5.halloweenEventFog = buffer.readu8(v24, v27) == 1
+                    else
+                        t5.halloweenEventFog = nil
+                    end
+
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        v24 = v6
+                        v27 = v7
+                        v7 += 1
+                        t5.halloweenLaser = buffer.readu8(v24, v27) == 1
+                    else
+                        t5.halloweenLaser = nil
+                    end
+
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        v24 = v6
+                        v27 = v7
+                        v7 += 1
+                        t5.seahorseAttack = buffer.readu8(v24, v27) == 1
+                    else
+                        t5.seahorseAttack = nil
+                    end
+
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        v24 = v6
+                        v27 = v7
+                        v7 += 1
+                        t5.headshot = buffer.readu8(v24, v27) == 1
+                    else
+                        t5.headshot = nil
+                    end
+
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        v24 = v6
+                        v27 = v7
+                        v7 += 1
+                        t5.damageOverTime = buffer.readu8(v24, v27) == 1
+                    else
+                        t5.damageOverTime = nil
+                    end
+
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        v24 = v6
+                        v27 = v7
+                        v7 += 1
+                        t5.ignorePurgatoryDisable = buffer.readu8(v24, v27) == 1
+                    else
+                        t5.ignorePurgatoryDisable = nil
+                    end
+
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+
+                    if buffer.readu8(v23, v24) == 1 then
+                        v24 = v6
+                        v27 = v7
+                        v7 += 1
+                        t5.spiderKill = buffer.readu8(v24, v27) == 1
+                    else
+                        t5.spiderKill = nil
+                    end
+                end
+
+                v23 = v6
+                v24 = v7
+                v7 += 1
+
+                local v37
+
+                if buffer.readu8(v23, v24) == 1 then
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+                    v37 = buffer.readu8(v23, v24) == 1
+                end
+
+                v23 = v6
+                v24 = v7
+                v7 += 1
+
+                local v38
+
+                if buffer.readu8(v23, v24) == 1 then
+                    v23 = v6
+                    v24 = v7
+                    v7 += 2
+                    v38 = buffer.readu16(v23, v24)
+                end
+
+                v23 = v6
+                v24 = v7
+                v7 += 1
+
+                local t6
+
+                if buffer.readu8(v23, v24) == 1 then
+                    t6 = {}
+                    v23 = v6
+                    v24 = v7
+                    v7 += 2
+                    v35 = buffer.readu16(v23, v24)
+
+                    for i = 1, v35 do
+                        local v39 = v6
+                        local v40 = v7
+
+                        v7 += 2
+                        t6[i] = buffer.readu16(v39, v40)
+                    end
+                end
+
+                v23 = v6
+                v24 = v7
+                v7 += 1
+
+                local v41
+
+                if buffer.readu8(v23, v24) == 1 then
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+                    v41 = buffer.readu8(v23, v24) == 1
+                end
+
+                v23 = v6
+                v24 = v7
+                v7 += 1
+
+                local v42
+
+                if buffer.readu8(v23, v24) == 1 then
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+                    v42 = buffer.readu8(v23, v24) == 1
+                end
+
+                v23 = v6
+                v24 = v7
+                v7 += 1
+
+                local v43
+
+                if buffer.readu8(v23, v24) == 1 then
+                    v23 = v6
+                    v24 = v7
+                    v7 += 1
+                    v43 = buffer.readu8(v23, v24)
+                end
+
+                if v16[0][1] then
+                    for _, v44 in v16[0] do
+                        task.spawn(v44, v21, v25, v26, v28, v31, t2, v34, t4, v37, v38, t6, v41, v42, v43)
+                    end
+                else
+                    v23 = v17[0]
+                    v24 = {
+                        v21,
+                        v25,
+                        v26,
+                        v28,
+                        v31,
+                        t2,
+                        v34,
+                        t4,
+                        v37,
+                        v38,
+                        t6,
+                        v41,
+                        v42,
+                        v43
+                    }
+                    table.insert(v23, v24)
+
+                    if #v17[0] > 64 then
+                        warn((`[ZAP] {#v17[0]} events in queue for EntityDamageEventZap. Did you forget to attach a listener?`))
+                    end
+                end
+            else
+                local v45, v46, v47, v48, v49, v50, v51
+
+                if v20 == 1 then
+                    v47 = v6
+                    v48 = v7
+                    v7 += 2
+                    v46 = buffer.readu16(v47, v48)
+                    v48 = v6
+                    v49 = v7
+                    v7 += 4
+                    v47 = buffer.readf32(v48, v49)
+                    v49 = v6
+                    v50 = v7
+                    v7 += 4
+                    v48 = buffer.readf32(v49, v50)
+                    v50 = v6
+                    v51 = v7
+                    v7 += 4
+                    v49 = buffer.readf32(v50, v51)
+                    v45 = vector.create(v47, v48, v49)
+
+                    if v16[1][1] then
+                        for _, v52 in v16[1] do
+                            task.spawn(v52, v46, v45)
+                        end
+                    else
+                        v47 = v17[1]
+                        v48 = {
+                            v46,
+                            v45
+                        }
+                        table.insert(v47, v48)
+
+                        if #v17[1] > 64 then
+                            warn((`[ZAP] {#v17[1]} events in queue for PickupItemEventZap. Did you forget to attach a listener?`))
+                        end
+                    end
+                else
+                    local v53, v54, v55, v56, v57, v58, v59, v60
+
+                    if v20 == 2 then
+                        v58 = v6
+                        v59 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v58, v59) == 1 then
+                            v9 += 1
+                            v60 = v8[v9]
+                        end
+
+                        v59 = v6
+                        v53 = v7
+                        v7 += 4
+                        v58 = buffer.readf32(v59, v53)
+                        v53 = v6
+
+                        local v61 = v7
+
+                        v7 += 4
+                        v59 = buffer.readf32(v53, v61)
+                        v61 = v6
+
+                        local v62 = v7
+
+                        v7 += 4
+                        v53 = buffer.readf32(v61, v62)
+                        v55 = vector.create(v58, v59, v53)
+                        v9 += 1
+                        v46 = v8[v9]
+                        v58 = v46 ~= nil
+                        assert(v58)
+                        assert(v46:IsA("Model"))
+
+                        local v63 = buffer.readstring
+
+                        v58 = v6
+                        v59 = v7
+                        v7 += 8
+                        v63 = v63(v58, v59, 8)
+                        v58 = v6
+                        v59 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v58, v59) == 1 then
+                            v9 += 1
+                            v48 = v8[v9]
+                            assert(v48 == nil or v48:IsA("Accessory"))
+                        else
+                            v48 = nil
+                        end
+
+                        v58 = v6
+                        v59 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v58, v59) == 1 then
+                            v9 += 1
+                            v49 = v8[v9]
+                            assert(v49 == nil or v49:IsA("BasePart"))
+                        else
+                            v49 = nil
+                        end
+
+                        v58 = v6
+                        v59 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v58, v59) == 1 then
+                            v9 += 1
+                            v50 = v8[v9]
+                            assert(v50 == nil or v50:IsA("Model"))
+                        else
+                            v50 = nil
+                        end
+
+                        v58 = v6
+                        v59 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v58, v59) == 1 then
+                            v51 = {}
+                            v58 = v6
+                            v59 = v7
+                            v7 += 1
+
+                            if buffer.readu8(v58, v59) == 1 then
+                                v58 = v6
+                                v59 = v7
+                                v7 += 4
+                                v51.drawDurationSec = buffer.readf32(v58, v59)
+                            else
+                                v51.drawDurationSec = nil
+                            end
+
+                            v58 = v6
+                            v59 = v7
+                            v7 += 1
+
+                            if buffer.readu8(v58, v59) == 1 then
+                                local readstring = buffer.readstring
+
+                                v58 = v6
+                                v59 = v7
+                                v7 += 8
+                                v51.shotId = readstring(v58, v59, 8)
+                            else
+                                v51.shotId = nil
+                            end
+                        else
+                            v51 = nil
+                        end
+
+                        v58 = v6
+                        v59 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v58, v59) == 1 then
+                            v58 = v6
+                            v59 = v7
+                            v7 += 1
+                            v57 = buffer.readu8(v58, v59) == 1
+                        end
+
+                        v58 = v6
+                        v59 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v58, v59) == 1 then
+                            v58 = v6
+                            v59 = v7
+                            v7 += 1
+                            v56 = buffer.readu8(v58, v59) == 1
+                        end
+
+                        v58 = v6
+                        v59 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v58, v59) == 1 then
+                            v54 = {}
+                            v58 = v6
+                            v59 = v7
+                            v7 += 1
+
+                            if buffer.readu8(v58, v59) == 1 then
+                                v59 = v6
+                                v53 = v7
+                                v7 += 1
+                                v54.detectHitTerrain = buffer.readu8(v59, v53) == 1
+                            else
+                                v54.detectHitTerrain = nil
+                            end
+                        end
+
+                        if v16[2][1] then
+                            for _, v70 in v16[2] do
+                                task.spawn(v70, v60, v55, v46, v63, v48, v49, v50, v51, v57, v56, v54)
+                            end
+                        else
+                            v58 = v17[2]
+                            v59 = {
+                                v60,
+                                v55,
+                                v46,
+                                v63,
+                                v48,
+                                v49,
+                                v50,
+                                v51,
+                                v57,
+                                v56,
+                                v54
+                            }
+                            table.insert(v58, v59)
+
+                            if #v17[2] > 64 then
+                                warn((`[ZAP] {#v17[2]} events in queue for ProjectileLaunchZap. Did you forget to attach a listener?`))
+                            end
+                        end
+                    elseif v20 == 3 then
+                        v54 = v6
+                        v55 = v7
+                        v7 += 4
+                        v56 = buffer.readf32(v54, v55)
+                        v55 = v6
+                        v58 = v7
+                        v7 += 4
+                        v54 = buffer.readf32(v55, v58)
+                        v58 = v6
+                        v59 = v7
+                        v7 += 4
+                        v55 = buffer.readf32(v58, v59)
+                        v57 = vector.create(v56, v54, v55)
+                        v56 = v6
+                        v54 = v7
+                        v7 += 1
+
+                        local v71 = buffer.readu8(v56, v54)
+
+                        v9 += 1
+                        v46 = v8[v9]
+                        v56 = v46 ~= nil
+                        assert(v56)
+                        assert(v46:IsA("Model"))
+                        v56 = v6
+                        v54 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v56, v54) == 1 then
+                            v9 += 1
+                            v47 = v8[v9]
+                            assert(v47 == nil or v47:IsA("Accessory"))
+                        else
+                            v47 = nil
+                        end
+
+                        v56 = v6
+                        v54 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v56, v54) == 1 then
+                            v9 += 1
+                            v48 = v8[v9]
+                            assert(v48 == nil or v48:IsA("BasePart"))
+                        else
+                            v48 = nil
+                        end
+
+                        v56 = v6
+                        v54 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v56, v54) == 1 then
+                            v9 += 1
+                            v49 = v8[v9]
+                            assert(v49 == nil or v49:IsA("Player"))
+                        else
+                            v49 = nil
+                        end
+
+                        v56 = v6
+                        v54 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v56, v54) == 1 then
+                            v9 += 1
+                            v50 = v8[v9]
+                            assert(v50 == nil or v50:IsA("Model"))
+                        else
+                            v50 = nil
+                        end
+
+                        v56 = v6
+                        v54 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v56, v54) == 1 then
+                            v56 = v6
+                            v54 = v7
+                            v7 += 1
+                            v51 = buffer.readu8(v56, v54) == 1
+                        else
+                            v51 = nil
+                        end
+
+                        if v16[3][1] then
+                            for _, v80 in v16[3] do
+                                task.spawn(v80, v57, v71, v46, v47, v48, v49, v50, v51)
+                            end
+                        else
+                            v56 = v17[3]
+                            v54 = {
+                                v57,
+                                v71,
+                                v46,
+                                v47,
+                                v48,
+                                v49,
+                                v50,
+                                v51
+                            }
+                            table.insert(v56, v54)
+
+                            if #v17[3] > 64 then
+                                warn((`[ZAP] {#v17[3]} events in queue for ProjectileImpactZap. Did you forget to attach a listener?`))
+                            end
+                        end
+                    elseif v20 == 4 then
+                        v60 = {}
+                        v47 = v6
+                        v48 = v7
+                        v7 += 2
+                        v46 = buffer.readu16(v47, v48)
+
+                        for i = 1, v46 do
+                            v50 = {}
+                            v56 = v6
+                            v54 = v7
+                            v7 += 2
+                            v57 = buffer.readu16(v56, v54)
+                            v54 = v6
+                            v55 = v7
+                            v7 += 2
+                            v56 = buffer.readu16(v54, v55)
+                            v55 = v6
+                            v58 = v7
+                            v7 += 2
+                            v54 = buffer.readu16(v55, v58)
+                            v50.center = vector.create(v57, v56, v54)
+                            v56 = v6
+                            v54 = v7
+                            v7 += 1
+                            v57 = buffer.readu8(v56, v54)
+                            v54 = v6
+                            v55 = v7
+                            v7 += 1
+                            v56 = buffer.readu8(v54, v55)
+                            v50.radius = vector.create(v57, v56, 0)
+                            v56 = v6
+                            v54 = v7
+                            v7 += 1
+                            v50.box = buffer.readu8(v56, v54) == 1
+                            v57 = v6
+                            v56 = v7
+                            v7 += 1
+
+                            if buffer.readu8(v57, v56) == 1 then
+                                v57 = v6
+                                v56 = v7
+                                v7 += 2
+                                v51 = buffer.readu16(v57, v56)
+                                v57 = buffer.readstring
+                                v56 = v6
+                                v54 = v7
+                                v7 += v51
+                                v50.whiteListTeamId = v57(v56, v54, v51)
+                            else
+                                v50.whiteListTeamId = nil
+                            end
+
+                            v60[i] = v50
+                        end
+
+                        v48 = v6
+                        v49 = v7
+                        v7 += 1
+                        v19 = buffer.readu8(v48, v49) == 1
+
+                        if v16[4][1] then
+                            for _, v81 in v16[4] do
+                                task.spawn(v81, v60, v19)
+                            end
+                        else
+                            v48 = v17[4]
+                            v49 = {
+                                v60,
+                                v19
+                            }
+                            table.insert(v48, v49)
+
+                            if #v17[4] > 64 then
+                                warn((`[ZAP] {#v17[4]} events in queue for UpdateMapDataZap. Did you forget to attach a listener?`))
+                            end
+                        end
+                    elseif v20 == 5 then
+                        v48 = v6
+                        v49 = v7
+                        v7 += 2
+                        v47 = buffer.readu16(v48, v49)
+                        v49 = v6
+                        v50 = v7
+                        v7 += 2
+                        v48 = buffer.readu16(v49, v50)
+                        v50 = v6
+                        v51 = v7
+                        v7 += 2
+                        v49 = buffer.readu16(v50, v51)
+                        v46 = vector.create(v47, v48, v49)
+                        v47 = v6
+                        v48 = v7
+                        v7 += 2
+                        v45 = buffer.readu16(v47, v48)
+                        v47 = buffer.readstring
+                        v48 = v6
+                        v49 = v7
+                        v7 += v45
+                        v47 = v47(v48, v49, v45)
+
+                        if v16[5][1] then
+                            for _, v82 in v16[5] do
+                                task.spawn(v82, v46, v47)
+                            end
+                        else
+                            v48 = v17[5]
+                            v49 = {
+                                v46,
+                                v47
+                            }
+                            table.insert(v48, v49)
+
+                            if #v17[5] > 64 then
+                                warn((`[ZAP] {#v17[5]} events in queue for PlaceBlockEventZap. Did you forget to attach a listener?`))
+                            end
+                        end
+                    elseif v20 == 6 then
+                        v51 = v6
+                        v57 = v7
+                        v7 += 2
+                        v50 = buffer.readu16(v51, v57)
+                        v57 = v6
+                        v56 = v7
+                        v7 += 2
+                        v51 = buffer.readu16(v57, v56)
+                        v56 = v6
+                        v54 = v7
+                        v7 += 2
+                        v57 = buffer.readu16(v56, v54)
+                        v49 = vector.create(v50, v51, v57)
+                        v50 = v6
+                        v51 = v7
+                        v7 += 2
+
+                        local v83 = buffer.readu16(v50, v51)
+
+                        v50 = buffer.readstring
+                        v51 = v6
+                        v57 = v7
+                        v7 += v83
+                        v50 = v50(v51, v57, v83)
+                        v57 = v6
+                        v56 = v7
+                        v7 += 4
+                        v51 = buffer.readf32(v57, v56)
+                        v56 = v6
+                        v54 = v7
+                        v7 += 4
+                        v57 = buffer.readf32(v56, v54)
+                        v54 = v6
+                        v55 = v7
+                        v7 += 4
+                        v56 = buffer.readf32(v54, v55)
+
+                        local v84 = vector.create(v51, v57, v56)
+
+                        v51 = v6
+                        v57 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v51, v57) == 1 then
+                            v57 = v6
+                            v56 = v7
+                            v7 += 1
+                            v51 = buffer.readu8(v57, v56)
+                            v56 = v6
+                            v54 = v7
+                            v7 += 1
+                            v57 = buffer.readu8(v56, v54)
+                            v54 = v6
+                            v55 = v7
+                            v7 += 1
+                            v56 = buffer.readu8(v54, v55)
+                            v47 = vector.create(v51, v57, v56)
+                        else
+                            v47 = nil
+                        end
+
+                        v51 = v6
+                        v57 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v51, v57) == 1 then
+                            v9 += 1
+                            v48 = v8[v9]
+                            assert(v48 == nil or v48:IsA("Player"))
+                        else
+                            v48 = nil
+                        end
+
+                        if v16[6][1] then
+                            for _, v87 in v16[6] do
+                                task.spawn(v87, v49, v50, v84, v47, v48)
+                            end
+                        else
+                            v51 = v17[6]
+                            v57 = {
+                                v49,
+                                v50,
+                                v84,
+                                v47,
+                                v48
+                            }
+                            table.insert(v51, v57)
+
+                            if #v17[6] > 64 then
+                                warn((`[ZAP] {#v17[6]} events in queue for BreakBlockEventZap. Did you forget to attach a listener?`))
+                            end
+                        end
+                    elseif v20 == 7 then
+                        v9 += 1
+                        v60 = v8[v9]
+                        v49 = v60 ~= nil
+                        assert(v49)
+                        assert(v60:IsA("Model"))
+                        v49 = v6
+                        v50 = v7
+                        v7 += 8
+                        v48 = buffer.readf64(v49, v50)
+                        v49 = v6
+                        v50 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v49, v50) == 1 then
+                            v49 = v6
+                            v50 = v7
+                            v7 += 2
+
+                            local v88 = buffer.readu16(v49, v50)
+
+                            v49 = buffer.readstring
+                            v50 = v6
+                            v51 = v7
+                            v7 += v88
+                            v46 = v49(v50, v51, v88)
+                        else
+                            v46 = nil
+                        end
+
+                        v49 = v6
+                        v50 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v49, v50) == 1 then
+                            v49 = v6
+                            v50 = v7
+                            v7 += 1
+                            v47 = buffer.readu8(v49, v50) == 1
+                        else
+                            v47 = nil
+                        end
+
+                        if v16[7][1] then
+                            for _, v89 in v16[7] do
+                                task.spawn(v89, v60, v48, v46, v47)
+                            end
+                        else
+                            v49 = v17[7]
+                            v50 = {
+                                v60,
+                                v48,
+                                v46,
+                                v47
+                            }
+                            table.insert(v49, v50)
+
+                            if #v17[7] > 64 then
+                                warn((`[ZAP] {#v17[7]} events in queue for EntityHealEventZap. Did you forget to attach a listener?`))
+                            end
+                        end
+                    elseif v20 == 8 then
+                        v56 = v6
+                        v54 = v7
+                        v7 += 2
+                        v57 = buffer.readu16(v56, v54)
+                        v56 = buffer.readstring
+                        v54 = v6
+                        v55 = v7
+                        v7 += v57
+                        v56 = v56(v54, v55, v57)
+
+                        local v90 = v6
+
+                        v54 = v7
+                        v7 += 2
+                        v57 = buffer.readu16(v90, v54)
+                        v90 = buffer.readstring
+                        v54 = v6
+                        v55 = v7
+                        v7 += v57
+                        v90 = v90(v54, v55, v57)
+
+                        local v91 = v6
+
+                        v54 = v7
+                        v7 += 2
+                        v57 = buffer.readu16(v91, v54)
+                        v91 = buffer.readstring
+                        v54 = v6
+                        v55 = v7
+                        v7 += v57
+                        v91 = v91(v54, v55, v57)
+                        v54 = v6
+                        v55 = v7
+                        v7 += 8
+
+                        local v92 = buffer.readf64(v54, v55)
+
+                        v48 = {}
+                        v55 = v6
+                        v58 = v7
+                        v7 += 1
+                        v48.shouldDisplay = buffer.readu8(v55, v58) == 1
+                        v54 = v6
+                        v55 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v54, v55) == 1 then
+                            v55 = v6
+                            v58 = v7
+                            v7 += 1
+                            v48.permanentDisplay = buffer.readu8(v55, v58) == 1
+                        else
+                            v48.permanentDisplay = nil
+                        end
+
+                        v54 = v6
+                        v55 = v7
+                        v7 += 1
+
+                        local fromRGB
+
+                        if buffer.readu8(v54, v55) == 1 then
+                            fromRGB = Color3.fromRGB
+                            v55 = v6
+                            v58 = v7
+                            v7 += 1
+                            v54 = buffer.readu8(v55, v58)
+                            v58 = v6
+                            v59 = v7
+                            v7 += 1
+                            v55 = buffer.readu8(v58, v59)
+                            v59 = v6
+                            v53 = v7
+                            v7 += 1
+                            v49 = fromRGB(v54, v55, (buffer.readu8(v59, v53)))
+                        else
+                            v49 = nil
+                        end
+
+                        v54 = v6
+                        v55 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v54, v55) == 1 then
+                            fromRGB = Color3.fromRGB
+                            v55 = v6
+                            v58 = v7
+                            v7 += 1
+                            v54 = buffer.readu8(v55, v58)
+                            v58 = v6
+                            v59 = v7
+                            v7 += 1
+                            v55 = buffer.readu8(v58, v59)
+                            v59 = v6
+                            v53 = v7
+                            v7 += 1
+                            v50 = fromRGB(v54, v55, (buffer.readu8(v59, v53)))
+                        else
+                            v50 = nil
+                        end
+
+                        v54 = v6
+                        v55 = v7
+                        v7 += 1
+
+                        if buffer.readu8(v54, v55) == 1 then
+                            v54 = v6
+                            v55 = v7
+                            v7 += 4
+                            v51 = buffer.readf32(v54, v55)
+                        else
+                            v51 = nil
+                        end
+
+                        if v16[8][1] then
+                            for _, v93 in v16[8] do
+                                task.spawn(v93, v56, v90, v91, v92, v48, v49, v50, v51)
+                            end
+                        else
+                            v54 = v17[8]
+                            v55 = {
+                                v56,
+                                v90,
+                                v91,
+                                v92,
+                                v48,
+                                v49,
+                                v50,
+                                v51
+                            }
+                            table.insert(v54, v55)
+
+                            if #v17[8] > 64 then
+                                warn((`[ZAP] {#v17[8]} events in queue for AddMatchEventCountdownZap. Did you forget to attach a listener?`))
+                            end
+                        end
+                    elseif v20 == 9 then
+                        v47 = v6
+                        v48 = v7
+                        v7 += 8
+                        v46 = buffer.readf64(v47, v48)
+                        v47 = v6
+                        v48 = v7
+                        v7 += 2
+                        v45 = buffer.readu16(v47, v48)
+                        v47 = buffer.readstring
+                        v48 = v6
+                        v49 = v7
+                        v7 += v45
+                        v47 = v47(v48, v49, v45)
+
+                        if v16[9][1] then
+                            for _, v94 in v16[9] do
+                                task.spawn(v94, v46, v47)
+                            end
+                        else
+                            v48 = v17[9]
+                            v49 = {
+                                v46,
+                                v47
+                            }
+                            table.insert(v48, v49)
+
+                            if #v17[9] > 64 then
+                                warn((`[ZAP] {#v17[9]} events in queue for KitsUpdateEventZap. Did you forget to attach a listener?`))
+                            end
+                        end
+                    elseif v20 == 10 then
+                        v19 = v6
+                        v46 = v7
+                        v7 += 1
+                        v60 = buffer.readu8(v19, v46)
+                        v19 = {}
+                        v47 = v6
+                        v48 = v7
+                        v7 += 2
+                        v46 = buffer.readu16(v47, v48)
+
+                        for i = 1, v46 do
+                            v50 = {}
+                            v56 = v6
+                            v54 = v7
+                            v7 += 2
+                            v57 = buffer.readu16(v56, v54)
+                            v54 = v6
+                            v55 = v7
+                            v7 += 2
+                            v56 = buffer.readu16(v54, v55)
+                            v55 = v6
+                            v58 = v7
+                            v7 += 2
+                            v54 = buffer.readu16(v55, v58)
+                            v50.center = vector.create(v57, v56, v54)
+                            v56 = v6
+                            v54 = v7
+                            v7 += 1
+                            v57 = buffer.readu8(v56, v54)
+                            v54 = v6
+                            v55 = v7
+                            v7 += 1
+                            v56 = buffer.readu8(v54, v55)
+                            v50.radius = vector.create(v57, v56, 0)
+                            v56 = v6
+                            v54 = v7
+                            v7 += 1
+                            v50.box = buffer.readu8(v56, v54) == 1
+                            v57 = v6
+                            v56 = v7
+                            v7 += 1
+
+                            if buffer.readu8(v57, v56) == 1 then
+                                v57 = v6
+                                v56 = v7
+                                v7 += 2
+                                v51 = buffer.readu16(v57, v56)
+                                v57 = buffer.readstring
+                                v56 = v6
+                                v54 = v7
+                                v7 += v51
+                                v50.whiteListTeamId = v57(v56, v54, v51)
+                            else
+                                v50.whiteListTeamId = nil
+                            end
+
+                            v19[i] = v50
+                        end
+
+                        v46 = v17[10][v60]
+
+                        if v46 then
+                            task.spawn(v46, v19)
+                        end
+
+                        v17[10][v60] = nil
+                    else
+                        error("Unknown event id")
+                    end
+                end
+            end
+        end
+    end)
+    table.freeze(t1)
+
+    return {
+        SendEvents = SendEvents,
+        EntityDamageEventZap = {
+            On = function(p6) -- On | line: 723
+                -- upvalues: v16 (copy), v17 (copy)
+                table.insert(v16[0], p6)
+
+                for _, v96 in v17[0] do
+                    task.spawn(p6, unpack(v96))
+                end
+
+                v17[0] = {}
+
+                return function() -- line: 753
+                    -- upvalues: p6 (copy), v16 (copy)
+                    table.remove(v16[0], table.find(v16[0], p6))
+                end
+            end
+        },
+        PickupItemEventZap = {
+            On = function(p7) -- On | line: 759
+                -- upvalues: v16 (copy), v17 (copy)
+                table.insert(v16[1], p7)
+
+                for _, v98 in v17[1] do
+                    task.spawn(p7, unpack(v98))
+                end
+
+                v17[1] = {}
+
+                return function() -- line: 765
+                    -- upvalues: p7 (copy), v16 (copy)
+                    table.remove(v16[1], table.find(v16[1], p7))
+                end
+            end
+        },
+        ProjectileLaunchZap = {
+            On = function(p8) -- On | line: 771
+                -- upvalues: v16 (copy), v17 (copy)
+                table.insert(v16[2], p8)
+
+                for _, v100 in v17[2] do
+                    task.spawn(p8, unpack(v100))
+                end
+
+                v17[2] = {}
+
+                return function() -- line: 782
+                    -- upvalues: p8 (copy), v16 (copy)
+                    table.remove(v16[2], table.find(v16[2], p8))
+                end
+            end
+        },
+        ProjectileImpactZap = {
+            On = function(p9) -- On | line: 788
+                -- upvalues: v16 (copy), v17 (copy)
+                table.insert(v16[3], p9)
+
+                for _, v102 in v17[3] do
+                    task.spawn(p9, unpack(v102))
+                end
+
+                v17[3] = {}
+
+                return function() -- line: 794
+                    -- upvalues: p9 (copy), v16 (copy)
+                    table.remove(v16[3], table.find(v16[3], p9))
+                end
+            end
+        },
+        UpdateMapDataZap = {
+            On = function(p10) -- On | line: 800
+                -- upvalues: v16 (copy), v17 (copy)
+                table.insert(v16[4], p10)
+
+                for _, v104 in v17[4] do
+                    task.spawn(p10, unpack(v104))
+                end
+
+                v17[4] = {}
+
+                return function() -- line: 811
+                    -- upvalues: p10 (copy), v16 (copy)
+                    table.remove(v16[4], table.find(v16[4], p10))
+                end
+            end
+        },
+        PlaceBlockEventZap = {
+            On = function(p11) -- On | line: 817
+                -- upvalues: v16 (copy), v17 (copy)
+                table.insert(v16[5], p11)
+
+                for _, v106 in v17[5] do
+                    task.spawn(p11, unpack(v106))
+                end
+
+                v17[5] = {}
+
+                return function() -- line: 823
+                    -- upvalues: p11 (copy), v16 (copy)
+                    table.remove(v16[5], table.find(v16[5], p11))
+                end
+            end
+        },
+        BreakBlockEventZap = {
+            On = function(p12) -- On | line: 829
+                -- upvalues: v16 (copy), v17 (copy)
+                table.insert(v16[6], p12)
+
+                for _, v108 in v17[6] do
+                    task.spawn(p12, unpack(v108))
+                end
+
+                v17[6] = {}
+
+                return function() -- line: 835
+                    -- upvalues: p12 (copy), v16 (copy)
+                    table.remove(v16[6], table.find(v16[6], p12))
+                end
+            end
+        },
+        EntityHealEventZap = {
+            On = function(p13) -- On | line: 841
+                -- upvalues: v16 (copy), v17 (copy)
+                table.insert(v16[7], p13)
+
+                for _, v110 in v17[7] do
+                    task.spawn(p13, unpack(v110))
+                end
+
+                v17[7] = {}
+
+                return function() -- line: 847
+                    -- upvalues: p13 (copy), v16 (copy)
+                    table.remove(v16[7], table.find(v16[7], p13))
+                end
+            end
+        },
+        AddMatchEventCountdownZap = {
+            On = function(p14) -- On | line: 853
+                -- upvalues: v16 (copy), v17 (copy)
+                table.insert(v16[8], p14)
+
+                for _, v112 in v17[8] do
+                    task.spawn(p14, unpack(v112))
+                end
+
+                v17[8] = {}
+
+                return function() -- line: 862
+                    -- upvalues: p14 (copy), v16 (copy)
+                    table.remove(v16[8], table.find(v16[8], p14))
+                end
+            end
+        },
+        KitsUpdateEventZap = {
+            On = function(p15) -- On | line: 868
+                -- upvalues: v16 (copy), v17 (copy)
+                table.insert(v16[9], p15)
+
+                for _, v114 in v17[9] do
+                    task.spawn(p15, unpack(v114))
+                end
+
+                v17[9] = {}
+
+                return function() -- line: 874
+                    -- upvalues: p15 (copy), v16 (copy)
+                    table.remove(v16[9], table.find(v16[9], p15))
+                end
+            end
+        },
+        FetchMapDataFuncZap = {
+            Call = function() -- Call | line: 880
+                -- upvalues: v1 (ref), v5 (ref), alloc (copy), v17 (copy), n1 (ref)
+                alloc(1)
+                buffer.writeu8(v1, v5, 0)
+                n1 += 1
+                n1 %= 256
+
+                if v17[10][n1] then
+                    n1 -= 1
+                    error("Zap has more than 256 calls awaiting a response, and therefore this packet has been dropped")
+                end
+
+                alloc(1)
+                buffer.writeu8(v1, v5, n1)
+
+                local v120 = v17[10]
+                local v121 = n1
+
+                v120[v121] = coroutine.running()
+
+                return coroutine.yield()
+            end
+        }
+    }
 end
 
-if not RunService:IsServer() then
-	local v11, v12, v13, v14, v15, v16, v17
-
-	v11 = ReplicatedStorage:WaitForChild("ZAP", 10)
-	assert(v11, "Timed out waiting for ReplicatedStorage.ZAP")
-	v12 = v11:WaitForChild("ZAP_RELIABLE", 10)
-	assert(v12, "Timed out waiting for ReplicatedStorage.ZAP.ZAP_RELIABLE")
-	v13 = v12:IsA("RemoteEvent")
-	assert(v13, "Expected ZAP_RELIABLE to be a RemoteEvent")
-	v14 = function() --[[ SendEvents | Line: 157 | Upvalues: v2 (ref), v1 (ref), v12 (copy), v4 (ref), v3 (ref) ]]
-		if v2 == 0 then
-			return
-		end
-
-		local v13 = buffer.create(v2)
-
-		buffer.copy(v13, 0, v1, 0, v2)
-		v12:FireServer(v13, v4)
-		v1 = buffer.create(64)
-		v2 = 0
-		v3 = 64
-		table.clear(v4)
-	end
-	RunService.Heartbeat:Connect(v14)
-	v15 = table.create(11)
-	v16 = table.create(11)
-	v17 = 0
-	v15[0] = {}
-	v16[0] = {}
-	v15[1] = {}
-	v16[1] = {}
-	v15[2] = {}
-	v16[2] = {}
-	v15[3] = {}
-	v16[3] = {}
-	v15[4] = {}
-	v16[4] = {}
-	v15[5] = {}
-	v16[5] = {}
-	v15[6] = {}
-	v16[6] = {}
-	v15[7] = {}
-	v16[7] = {}
-	v15[8] = {}
-	v16[8] = {}
-	v15[9] = {}
-	v16[9] = {}
-	v16[10] = table.create(255)
-	v12.OnClientEvent:Connect(function(p13, p23) --[[ Line: 197 | Upvalues: v6 (ref), v8 (ref), v7 (ref), v9 (ref), v15 (copy), v16 (copy) ]]
-		v6 = p13
-		v8 = p23
-		v7 = 0
-		v9 = 0
-
-		while v7 < buffer.len(p13) do
-			local v43 = v7
-
-			v7 = v7 + 1
-
-			local v44 = buffer.readu8(p13, v43)
-
-			if v44 == 0 then
-				local v2, v3, v4, v5, v62, v72, v82, v92, v10, v11, v122, v13, v14
-
-				v9 = v9 + 1
-
-				local v45 = p23[v9]
-
-				assert(v45 ~= nil)
-				assert(v45:IsA("Model"))
-
-				local v48 = v7
-
-				v7 = v7 + 8
-
-				local v49 = buffer.readf64(p13, v48)
-				local v51 = v7
-
-				v7 = v7 + 1
-
-				local v522 = buffer.readu8(p13, v51)
-				local v54 = v7
-
-				v7 = v7 + 1
-
-				if buffer.readu8(p13, v54) == 1 then
-					local v56 = v7
-
-					v7 = v7 + 4
-
-					local v59 = v7
-
-					v7 = v7 + 4
-
-					local v622 = v7
-
-					v7 = v7 + 4
-					v2 = vector.create(buffer.readf32(p13, v56), buffer.readf32(p13, v59), (buffer.readf32(p13, v622)))
-				else
-					v2 = nil
-				end
-
-				local v66 = v7
-
-				v7 = v7 + 1
-
-				if buffer.readu8(p13, v66) == 1 then
-					v9 = v9 + 1
-					v3 = p23[v9]
-					assert(if v3 == nil then true else v3:IsA("Model"))
-					v4 = v49
-					v5 = v522
-				else
-					v3 = nil
-					v4 = v49
-					v5 = v522
-				end
-
-				local v69 = v7
-
-				v7 = v7 + 1
-
-				if buffer.readu8(p13, v69) == 1 then
-					v62 = {}
-
-					local v71 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v71) == 1 then
-						local v732 = v7
-
-						v7 = v7 + 8
-						v62.horizontal = buffer.readf64(p13, v732)
-					else
-						v62.horizontal = nil
-					end
-
-					local v75 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v75) == 1 then
-						local v77 = v7
-
-						v7 = v7 + 8
-						v62.vertical = buffer.readf64(p13, v77)
-					else
-						v62.vertical = nil
-					end
-
-					local v79 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v79) == 1 then
-						local v81 = v7
-
-						v7 = v7 + 1
-						v62.disabled = buffer.readu8(p13, v81) == 1
-					else
-						v62.disabled = nil
-					end
-				else
-					v62 = nil
-				end
-
-				local v84 = v7
-
-				v7 = v7 + 1
-
-				if buffer.readu8(p13, v84) == 1 then
-					local v86 = v7
-
-					v7 = v7 + 2
-					v72 = buffer.readu16(p13, v86)
-				else
-					v72 = nil
-				end
-
-				local v89 = v7
-
-				v7 = v7 + 1
-
-				if buffer.readu8(p13, v89) == 1 then
-					v82 = {}
-
-					local v91 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v91) == 1 then
-						local v932 = v7
-
-						v7 = v7 + 2
-
-						local v94 = buffer.readu16(p13, v932)
-						local v96 = v7
-
-						v7 = v7 + v94
-						v82.itemUsed = buffer.readstring(p13, v96, v94)
-					else
-						v82.itemUsed = nil
-					end
-
-					local v98 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v98) == 1 then
-						local v100 = v7
-
-						v7 = v7 + 4
-						v82.swingTimeRatio = buffer.readf32(p13, v100)
-					else
-						v82.swingTimeRatio = nil
-					end
-
-					local v1022 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v1022) == 1 then
-						v82.projectileData = {}
-
-						local v104 = v7
-
-						v7 = v7 + 2
-						v82.projectileData.projectileType = buffer.readu16(p13, v104)
-						v9 = v9 + 1
-						v82.projectileData.projectileModel = p23[v9]
-						assert(v82.projectileData.projectileModel ~= nil)
-						assert(v82.projectileData.projectileModel:IsA("Model"))
-					else
-						v82.projectileData = nil
-					end
-
-					local v106 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v106) == 1 then
-						local v108 = v7
-
-						v7 = v7 + 1
-						v82.guidedProjectile = buffer.readu8(p13, v108)
-					else
-						v82.guidedProjectile = nil
-					end
-
-					local v110 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v110) == 1 then
-						local v1122 = v7
-
-						v7 = v7 + 1
-						v82.paintBlast = buffer.readu8(p13, v1122) == 1
-					else
-						v82.paintBlast = nil
-					end
-
-					local v115 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v115) == 1 then
-						local v117 = v7
-
-						v7 = v7 + 1
-						v82.pyroBrittleAttack = buffer.readu8(p13, v117) == 1
-					else
-						v82.pyroBrittleAttack = nil
-					end
-
-					local v120 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v120) == 1 then
-						local v1222 = v7
-
-						v7 = v7 + 4
-						v82.chargeRatio = buffer.readf32(p13, v1222)
-					else
-						v82.chargeRatio = nil
-					end
-
-					local v124 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v124) == 1 then
-						local v126 = v7
-
-						v7 = v7 + 1
-						v82.isVoidAttack = buffer.readu8(p13, v126) == 1
-					else
-						v82.isVoidAttack = nil
-					end
-
-					local v129 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v129) == 1 then
-						local v131 = v7
-
-						v7 = v7 + 1
-						v82.isDoubleHit = buffer.readu8(p13, v131) == 1
-					else
-						v82.isDoubleHit = nil
-					end
-
-					local v134 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v134) == 1 then
-						local v136 = v7
-
-						v7 = v7 + 1
-						v82.halloweenEventFog = buffer.readu8(p13, v136) == 1
-					else
-						v82.halloweenEventFog = nil
-					end
-
-					local v139 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v139) == 1 then
-						local v141 = v7
-
-						v7 = v7 + 1
-						v82.halloweenLaser = buffer.readu8(p13, v141) == 1
-					else
-						v82.halloweenLaser = nil
-					end
-
-					local v144 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v144) == 1 then
-						local v146 = v7
-
-						v7 = v7 + 1
-						v82.seahorseAttack = buffer.readu8(p13, v146) == 1
-					else
-						v82.seahorseAttack = nil
-					end
-
-					local v149 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v149) == 1 then
-						local v151 = v7
-
-						v7 = v7 + 1
-						v82.headshot = buffer.readu8(p13, v151) == 1
-					else
-						v82.headshot = nil
-					end
-
-					local v154 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v154) == 1 then
-						local v156 = v7
-
-						v7 = v7 + 1
-						v82.damageOverTime = buffer.readu8(p13, v156) == 1
-					else
-						v82.damageOverTime = nil
-					end
-
-					local v159 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v159) == 1 then
-						local v161 = v7
-
-						v7 = v7 + 1
-						v82.ignorePurgatoryDisable = buffer.readu8(p13, v161) == 1
-					else
-						v82.ignorePurgatoryDisable = nil
-					end
-
-					local v164 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v164) == 1 then
-						local v166 = v7
-
-						v7 = v7 + 1
-						v82.spiderKill = buffer.readu8(p13, v166) == 1
-					else
-						v82.spiderKill = nil
-					end
-				else
-					v82 = nil
-				end
-
-				local v169 = v7
-
-				v7 = v7 + 1
-
-				if buffer.readu8(p13, v169) == 1 then
-					local v171 = v7
-
-					v7 = v7 + 1
-					v92 = buffer.readu8(p13, v171) == 1
-				else
-					v92 = nil
-				end
-
-				local v173 = v7
-
-				v7 = v7 + 1
-
-				if buffer.readu8(p13, v173) == 1 then
-					local v175 = v7
-
-					v7 = v7 + 2
-					v10 = buffer.readu16(p13, v175)
-				else
-					v10 = nil
-				end
-
-				local v178 = v7
-
-				v7 = v7 + 1
-
-				if buffer.readu8(p13, v178) == 1 then
-					v11 = {}
-
-					local v180 = v7
-
-					v7 = v7 + 2
-
-					for i = 1, buffer.readu16(p13, v180) do
-						local v1822 = v7
-
-						v7 = v7 + 2
-						v11[i] = buffer.readu16(p13, v1822)
-					end
-				else
-					v11 = nil
-				end
-
-				local v184 = v7
-
-				v7 = v7 + 1
-
-				if buffer.readu8(p13, v184) == 1 then
-					local v186 = v7
-
-					v7 = v7 + 1
-					v122 = buffer.readu8(p13, v186) == 1
-				else
-					v122 = nil
-				end
-
-				local v188 = v7
-
-				v7 = v7 + 1
-
-				if buffer.readu8(p13, v188) == 1 then
-					local v190 = v7
-
-					v7 = v7 + 1
-					v13 = buffer.readu8(p13, v190) == 1
-				else
-					v13 = nil
-				end
-
-				local v1922 = v7
-
-				v7 = v7 + 1
-
-				if buffer.readu8(p13, v1922) == 1 then
-					local v194 = v7
-
-					v7 = v7 + 1
-					v14 = buffer.readu8(p13, v194)
-				else
-					v14 = nil
-				end
-
-				if v15[0][1] then
-					for v196, v197 in v15[0] do
-						task.spawn(v197, v45, v4, v5, v2, v3, v62, v72, v82, v92, v10, v11, v122, v13, v14)
-					end
-
-					continue
-				end
-
-				table.insert(v16[0], {
-					v45,
-					v4,
-					v5,
-					v2,
-					v3,
-					v62,
-					v72,
-					v82,
-					v92,
-					v10,
-					v11,
-					v122,
-					v13,
-					v14
-				})
-
-				if #v16[0] > 64 then
-					warn((("[ZAP] %* events in queue for EntityDamageEventZap. Did you forget to attach a listener?"):format(#v16[0])))
-				else
-					continue
-				end
-			else
-				local v152, v162, v17, v18, v19, v20, v21, v222, v23, v24, v25, v26, v27, v28, v29, v30, v31, v322, v33, v34, v35, v36, v37, v38, v39, v40, v41, v422
-
-				if v44 == 1 then
-					local v200 = v7
-
-					v7 = v7 + 2
-
-					local v201 = buffer.readu16(p13, v200)
-					local v203 = v7
-
-					v7 = v7 + 4
-
-					local v204 = buffer.readf32(p13, v203)
-					local v206 = v7
-
-					v7 = v7 + 4
-
-					local v209 = v7
-
-					v7 = v7 + 4
-
-					local v211 = vector.create(v204, buffer.readf32(p13, v206), (buffer.readf32(p13, v209)))
-
-					if v15[1][1] then
-						v2122 = v201
-						v213 = v211
-
-						for v214, v215 in v15[1] do
-							task.spawn(v215, v201, v211)
-						end
-
-						continue
-					end
-
-					table.insert(v16[1], { v201, v211 })
-
-					if #v16[1] > 64 then
-						warn((("[ZAP] %* events in queue for PickupItemEventZap. Did you forget to attach a listener?"):format(#v16[1])))
-					else
-						continue
-					end
-
-					continue
-				end
-
-				if v44 == 2 then
-					local v218 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v218) == 1 then
-						v9 = v9 + 1
-						v152 = p23[v9]
-					else
-						v152 = nil
-					end
-
-					local v220 = v7
-
-					v7 = v7 + 4
-
-					local v2232 = v7
-
-					v7 = v7 + 4
-
-					local v226 = v7
-
-					v7 = v7 + 4
-
-					local v228 = vector.create(buffer.readf32(p13, v220), buffer.readf32(p13, v2232), (buffer.readf32(p13, v226)))
-
-					v9 = v9 + 1
-
-					local v229 = p23[v9]
-
-					assert(if v229 == nil then false else true)
-					assert(v229:IsA("Model"))
-
-					local v2322 = v7
-
-					v7 = v7 + 8
-
-					local v233 = buffer.readstring(p13, v2322, 8)
-					local v235 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v235) == 1 then
-						v9 = v9 + 1
-						v162 = p23[v9]
-						assert(if v162 == nil then true else v162:IsA("Accessory"))
-						v17 = v228
-						v18 = v233
-					else
-						v17 = v228
-						v18 = v233
-						v162 = nil
-					end
-
-					local v238 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v238) == 1 then
-						v9 = v9 + 1
-						v19 = p23[v9]
-						assert(if v19 == nil then true else v19:IsA("BasePart"))
-					else
-						v19 = nil
-					end
-
-					local v241 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v241) == 1 then
-						v9 = v9 + 1
-						v20 = p23[v9]
-						assert(if v20 == nil then true else v20:IsA("Model"))
-					else
-						v20 = nil
-					end
-
-					local v244 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v244) == 1 then
-						v21 = {}
-
-						local v246 = v7
-
-						v7 = v7 + 1
-
-						if buffer.readu8(p13, v246) == 1 then
-							local v248 = v7
-
-							v7 = v7 + 4
-							v21.drawDurationSec = buffer.readf32(p13, v248)
-						else
-							v21.drawDurationSec = nil
-						end
-
-						local v250 = v7
-
-						v7 = v7 + 1
-
-						if buffer.readu8(p13, v250) == 1 then
-							local v2522 = v7
-
-							v7 = v7 + 8
-							v21.shotId = buffer.readstring(p13, v2522, 8)
-						else
-							v21.shotId = nil
-						end
-					else
-						v21 = nil
-					end
-
-					local v254 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v254) == 1 then
-						local v256 = v7
-
-						v7 = v7 + 1
-						v222 = if buffer.readu8(p13, v256) == 1 then true else false
-					else
-						v222 = nil
-					end
-
-					local v258 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v258) == 1 then
-						local v260 = v7
-
-						v7 = v7 + 1
-						v23 = if buffer.readu8(p13, v260) == 1 then true else false
-					else
-						v23 = nil
-					end
-
-					local v2622 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v2622) == 1 then
-						v24 = {}
-
-						local v264 = v7
-
-						v7 = v7 + 1
-
-						if buffer.readu8(p13, v264) == 1 then
-							local v266 = v7
-
-							v7 = v7 + 1
-							v24.detectHitTerrain = if buffer.readu8(p13, v266) == 1 then true else false
-						else
-							v24.detectHitTerrain = nil
-						end
-					else
-						v24 = nil
-					end
-
-					if v15[2][1] then
-						for v268, v269 in v15[2] do
-							task.spawn(v269, v152, v17, v229, v18, v162, v19, v20, v21, v222, v23, v24)
-						end
-
-						continue
-					end
-
-					table.insert(v16[2], {
-						v152,
-						v17,
-						v229,
-						v18,
-						v162,
-						v19,
-						v20,
-						v21,
-						v222,
-						v23,
-						v24
-					})
-
-					if #v16[2] > 64 then
-						warn((("[ZAP] %* events in queue for ProjectileLaunchZap. Did you forget to attach a listener?"):format(#v16[2])))
-					else
-						continue
-					end
-
-					continue
-				end
-
-				if v44 == 3 then
-					local v2722 = v7
-
-					v7 = v7 + 4
-
-					local v273 = buffer.readf32(p13, v2722)
-					local v275 = v7
-
-					v7 = v7 + 4
-
-					local v278 = v7
-
-					v7 = v7 + 4
-
-					local v280 = vector.create(v273, buffer.readf32(p13, v275), (buffer.readf32(p13, v278)))
-					local v2822 = v7
-
-					v7 = v7 + 1
-
-					local v283 = buffer.readu8(p13, v2822)
-
-					v9 = v9 + 1
-
-					local v284 = p23[v9]
-
-					assert(v284 ~= nil)
-					assert(v284:IsA("Model"))
-
-					local v287 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v287) == 1 then
-						v9 = v9 + 1
-						v25 = p23[v9]
-						assert(if v25 == nil then true else v25:IsA("Accessory"))
-						v26 = v280
-						v27 = v283
-					else
-						v25 = nil
-						v26 = v280
-						v27 = v283
-					end
-
-					local v290 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v290) == 1 then
-						v9 = v9 + 1
-						v28 = p23[v9]
-						assert(if v28 == nil then true else v28:IsA("BasePart"))
-					else
-						v28 = nil
-					end
-
-					local v293 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v293) == 1 then
-						v9 = v9 + 1
-						v29 = p23[v9]
-						assert(if v29 == nil then true else v29:IsA("Player"))
-					else
-						v29 = nil
-					end
-
-					local v296 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v296) == 1 then
-						v9 = v9 + 1
-						v30 = p23[v9]
-						assert(if v30 == nil then true else v30:IsA("Model"))
-					else
-						v30 = nil
-					end
-
-					local v299 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v299) == 1 then
-						local v301 = v7
-
-						v7 = v7 + 1
-						v31 = if buffer.readu8(p13, v301) == 1 then true else false
-					else
-						v31 = nil
-					end
-
-					if v15[3][1] then
-						for v3022, v303 in v15[3] do
-							task.spawn(v303, v26, v27, v284, v25, v28, v29, v30, v31)
-						end
-
-						continue
-					end
-
-					table.insert(v16[3], { v26, v27, v284, v25, v28, v29, v30, v31 })
-
-					if #v16[3] > 64 then
-						warn((("[ZAP] %* events in queue for ProjectileImpactZap. Did you forget to attach a listener?"):format(#v16[3])))
-					else
-						continue
-					end
-
-					continue
-				end
-
-				if v44 == 4 then
-					local t2 = {}
-					local v306 = v7
-
-					v7 = v7 + 2
-
-					for j = 1, buffer.readu16(p13, v306) do
-						local t22 = {}
-						local v308 = v7
-
-						v7 = v7 + 2
-
-						local v311 = v7
-
-						v7 = v7 + 2
-
-						local v314 = v7
-
-						v7 = v7 + 2
-						t22.center = vector.create(buffer.readu16(p13, v308), buffer.readu16(p13, v311), (buffer.readu16(p13, v314)))
-
-						local v317 = v7
-
-						v7 = v7 + 1
-
-						local v320 = v7
-
-						v7 = v7 + 1
-						t22.radius = vector.create(buffer.readu8(p13, v317), buffer.readu8(p13, v320), 0)
-
-						local v3232 = v7
-
-						v7 = v7 + 1
-						t22.box = if buffer.readu8(p13, v3232) == 1 then true else false
-
-						local v326 = v7
-
-						v7 = v7 + 1
-
-						if buffer.readu8(p13, v326) == 1 then
-							local v328 = v7
-
-							v7 = v7 + 2
-
-							local v329 = buffer.readu16(p13, v328)
-							local v331 = v7
-
-							v7 = v7 + v329
-							t22.whiteListTeamId = buffer.readstring(p13, v331, v329)
-						else
-							t22.whiteListTeamId = nil
-						end
-
-						t2[j] = t22
-					end
-
-					local v333 = v7
-
-					v7 = v7 + 1
-
-					local v334 = if buffer.readu8(p13, v333) == 1 then true else false
-
-					if v15[4][1] then
-						for v335, v336 in v15[4] do
-							task.spawn(v336, t2, v334)
-						end
-
-						continue
-					end
-
-					table.insert(v16[4], { t2, v334 })
-
-					if #v16[4] > 64 then
-						warn((("[ZAP] %* events in queue for UpdateMapDataZap. Did you forget to attach a listener?"):format(#v16[4])))
-					else
-						continue
-					end
-
-					continue
-				end
-
-				if v44 == 5 then
-					local v339 = v7
-
-					v7 = v7 + 2
-
-					local v3422 = v7
-
-					v7 = v7 + 2
-
-					local v345 = v7
-
-					v7 = v7 + 2
-
-					local v347 = vector.create(buffer.readu16(p13, v339), buffer.readu16(p13, v3422), (buffer.readu16(p13, v345)))
-					local v349 = v7
-
-					v7 = v7 + 2
-
-					local v350 = buffer.readu16(p13, v349)
-					local v3522 = v7
-
-					v7 = v7 + v350
-
-					local v353 = buffer.readstring(p13, v3522, v350)
-
-					if v15[5][1] then
-						v354 = v347
-						v355 = v353
-
-						for v356, v357 in v15[5] do
-							task.spawn(v357, v347, v353)
-						end
-
-						continue
-					end
-
-					table.insert(v16[5], { v347, v353 })
-
-					if #v16[5] > 64 then
-						warn((("[ZAP] %* events in queue for PlaceBlockEventZap. Did you forget to attach a listener?"):format(#v16[5])))
-					else
-						continue
-					end
-
-					continue
-				end
-
-				if v44 == 6 then
-					local v360 = v7
-
-					v7 = v7 + 2
-
-					local v363 = v7
-
-					v7 = v7 + 2
-
-					local v366 = v7
-
-					v7 = v7 + 2
-
-					local v368 = vector.create(buffer.readu16(p13, v360), buffer.readu16(p13, v363), (buffer.readu16(p13, v366)))
-					local v370 = v7
-
-					v7 = v7 + 2
-
-					local v371 = buffer.readu16(p13, v370)
-					local v373 = v7
-
-					v7 = v7 + v371
-
-					local v374 = buffer.readstring(p13, v373, v371)
-					local v376 = v7
-
-					v7 = v7 + 4
-
-					local v379 = v7
-
-					v7 = v7 + 4
-
-					local v3822 = v7
-
-					v7 = v7 + 4
-
-					local v384 = vector.create(buffer.readf32(p13, v376), buffer.readf32(p13, v379), (buffer.readf32(p13, v3822)))
-					local v386 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v386) == 1 then
-						local v388 = v7
-
-						v7 = v7 + 1
-
-						local v391 = v7
-
-						v7 = v7 + 1
-
-						local v394 = v7
-
-						v7 = v7 + 1
-						v322 = vector.create(buffer.readu8(p13, v388), buffer.readu8(p13, v391), (buffer.readu8(p13, v394)))
-					else
-						v322 = nil
-					end
-
-					local v398 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v398) == 1 then
-						v9 = v9 + 1
-						v33 = p23[v9]
-						assert(if v33 == nil then true else v33:IsA("Player"))
-						v34 = v368
-						v35 = v374
-						v36 = v384
-					else
-						v34 = v368
-						v35 = v374
-						v36 = v384
-						v33 = nil
-					end
-
-					if v15[6][1] then
-						for v400, v401 in v15[6] do
-							task.spawn(v401, v34, v35, v36, v322, v33)
-						end
-
-						continue
-					end
-
-					table.insert(v16[6], { v34, v35, v36, v322, v33 })
-
-					if #v16[6] > 64 then
-						warn((("[ZAP] %* events in queue for BreakBlockEventZap. Did you forget to attach a listener?"):format(#v16[6])))
-					else
-						continue
-					end
-
-					continue
-				end
-
-				if v44 == 7 then
-					v9 = v9 + 1
-
-					local v403 = p23[v9]
-
-					assert(v403 ~= nil)
-					assert(v403:IsA("Model"))
-
-					local v406 = v7
-
-					v7 = v7 + 8
-
-					local v407 = buffer.readf64(p13, v406)
-					local v409 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v409) == 1 then
-						local v411 = v7
-
-						v7 = v7 + 2
-
-						local v4122 = buffer.readu16(p13, v411)
-						local v414 = v7
-
-						v7 = v7 + v4122
-						v37 = buffer.readstring(p13, v414, v4122)
-					else
-						v37 = nil
-					end
-
-					local v417 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v417) == 1 then
-						local v419 = v7
-
-						v7 = v7 + 1
-						v38 = if buffer.readu8(p13, v419) == 1 then true else false
-						v39 = v407
-					else
-						v39 = v407
-						v38 = nil
-					end
-
-					if v15[7][1] then
-						for v420, v421 in v15[7] do
-							task.spawn(v421, v403, v39, v37, v38)
-						end
-
-						continue
-					end
-
-					table.insert(v16[7], { v403, v39, v37, v38 })
-
-					if #v16[7] > 64 then
-						warn((("[ZAP] %* events in queue for EntityHealEventZap. Did you forget to attach a listener?"):format(#v16[7])))
-					else
-						continue
-					end
-
-					continue
-				end
-
-				if v44 == 8 then
-					local v424 = v7
-
-					v7 = v7 + 2
-
-					local v425 = buffer.readu16(p13, v424)
-					local v427 = v7
-
-					v7 = v7 + v425
-
-					local v428 = buffer.readstring(p13, v427, v425)
-					local v430 = v7
-
-					v7 = v7 + 2
-
-					local v431 = buffer.readu16(p13, v430)
-					local v433 = v7
-
-					v7 = v7 + v431
-
-					local v434 = buffer.readstring(p13, v433, v431)
-					local v436 = v7
-
-					v7 = v7 + 2
-
-					local v437 = buffer.readu16(p13, v436)
-					local v439 = v7
-
-					v7 = v7 + v437
-
-					local v440 = buffer.readstring(p13, v439, v437)
-					local v4422 = v7
-
-					v7 = v7 + 8
-
-					local v443 = buffer.readf64(p13, v4422)
-					local t2 = {}
-					local v445 = v7
-
-					v7 = v7 + 1
-					t2.shouldDisplay = buffer.readu8(p13, v445) == 1
-
-					local v448 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v448) == 1 then
-						local v450 = v7
-
-						v7 = v7 + 1
-						t2.permanentDisplay = if buffer.readu8(p13, v450) == 1 then true else false
-					else
-						t2.permanentDisplay = nil
-					end
-
-					v452 = v440
-					v453 = v443
-					v454 = v428
-					v455 = v434
-
-					local v457 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v457) == 1 then
-						local v459 = v7
-
-						v7 = v7 + 1
-
-						local v462 = v7
-
-						v7 = v7 + 1
-
-						local v465 = v7
-
-						v7 = v7 + 1
-						v40 = Color3.fromRGB(buffer.readu8(p13, v459), buffer.readu8(p13, v462), (buffer.readu8(p13, v465)))
-					else
-						v40 = nil
-					end
-
-					local v468 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v468) == 1 then
-						local v470 = v7
-
-						v7 = v7 + 1
-
-						local v473 = v7
-
-						v7 = v7 + 1
-
-						local v476 = v7
-
-						v7 = v7 + 1
-						v41 = Color3.fromRGB(buffer.readu8(p13, v470), buffer.readu8(p13, v473), (buffer.readu8(p13, v476)))
-					else
-						v41 = nil
-					end
-
-					local v479 = v7
-
-					v7 = v7 + 1
-
-					if buffer.readu8(p13, v479) == 1 then
-						local v481 = v7
-
-						v7 = v7 + 4
-						v422 = buffer.readf32(p13, v481)
-					else
-						v422 = nil
-					end
-
-					if v15[8][1] then
-						for v483, v484 in v15[8] do
-							task.spawn(v484, v428, v434, v440, v443, t2, v40, v41, v422)
-						end
-
-						continue
-					end
-
-					table.insert(v16[8], { v428, v434, v440, v443, t2, v40, v41, v422 })
-
-					if #v16[8] > 64 then
-						warn((("[ZAP] %* events in queue for AddMatchEventCountdownZap. Did you forget to attach a listener?"):format(#v16[8])))
-					else
-						continue
-					end
-
-					continue
-				end
-
-				if v44 == 9 then
-					local v487 = v7
-
-					v7 = v7 + 8
-
-					local v488 = buffer.readf64(p13, v487)
-					local v490 = v7
-
-					v7 = v7 + 2
-
-					local v491 = buffer.readu16(p13, v490)
-					local v493 = v7
-
-					v7 = v7 + v491
-
-					local v494 = buffer.readstring(p13, v493, v491)
-
-					if v15[9][1] then
-						v495 = v488
-						v496 = v494
-
-						for v497, v498 in v15[9] do
-							task.spawn(v498, v488, v494)
-						end
-
-						continue
-					end
-
-					table.insert(v16[9], { v488, v494 })
-
-					if #v16[9] > 64 then
-						warn((("[ZAP] %* events in queue for KitsUpdateEventZap. Did you forget to attach a listener?"):format(#v16[9])))
-					else
-						continue
-					end
-
-					continue
-				end
-
-				if v44 == 10 then
-					local v501 = v7
-
-					v7 = v7 + 1
-
-					local v502 = buffer.readu8(p13, v501)
-					local t2 = {}
-					local v504 = v7
-
-					v7 = v7 + 2
-
-					for k = 1, buffer.readu16(p13, v504) do
-						local t22 = {}
-						local v506 = v7
-
-						v7 = v7 + 2
-
-						local v509 = v7
-
-						v7 = v7 + 2
-
-						local v512 = v7
-
-						v7 = v7 + 2
-						t22.center = vector.create(buffer.readu16(p13, v506), buffer.readu16(p13, v509), (buffer.readu16(p13, v512)))
-
-						local v515 = v7
-
-						v7 = v7 + 1
-
-						local v518 = v7
-
-						v7 = v7 + 1
-						t22.radius = vector.create(buffer.readu8(p13, v515), buffer.readu8(p13, v518), 0)
-
-						local v521 = v7
-
-						v7 = v7 + 1
-						t22.box = if buffer.readu8(p13, v521) == 1 then true else false
-
-						local v524 = v7
-
-						v7 = v7 + 1
-
-						if buffer.readu8(p13, v524) == 1 then
-							local v526 = v7
-
-							v7 = v7 + 2
-
-							local v527 = buffer.readu16(p13, v526)
-							local v529 = v7
-
-							v7 = v7 + v527
-							t22.whiteListTeamId = buffer.readstring(p13, v529, v527)
-						else
-							t22.whiteListTeamId = nil
-						end
-
-						t2[k] = t22
-					end
-
-					local v530 = v16[10][v502]
-
-					if v530 then
-						task.spawn(v530, t2)
-					end
-
-					v16[10][v502] = nil
-
-					continue
-				end
-
-				error("Unknown event id")
-			end
-		end
-	end)
-	table.freeze(t)
-
-	return {
-		SendEvents = v14,
-		EntityDamageEventZap = {
-			On = function(p13) --[[ On | Line: 723 | Upvalues: v15 (copy), v16 (copy) ]]
-				local v1 = v15[0]
-
-				table.insert(v1, p13)
-
-				for v2, v3 in v16[0] do
-					task.spawn(p13, unpack(v3))
-				end
-
-				v16[0] = {}
-
-				return function() --[[ Line: 753 | Upvalues: v15 (ref), p13 (copy) ]]
-					table.remove(v15[0], table.find(v15[0], p13))
-				end
-			end
-		},
-		PickupItemEventZap = {
-			On = function(p13) --[[ On | Line: 759 | Upvalues: v15 (copy), v16 (copy) ]]
-				local v1 = v15[1]
-
-				table.insert(v1, p13)
-
-				for v2, v3 in v16[1] do
-					task.spawn(p13, unpack(v3))
-				end
-
-				v16[1] = {}
-
-				return function() --[[ Line: 765 | Upvalues: v15 (ref), p13 (copy) ]]
-					table.remove(v15[1], table.find(v15[1], p13))
-				end
-			end
-		},
-		ProjectileLaunchZap = {
-			On = function(p13) --[[ On | Line: 771 | Upvalues: v15 (copy), v16 (copy) ]]
-				local v1 = v15[2]
-
-				table.insert(v1, p13)
-
-				for v2, v3 in v16[2] do
-					task.spawn(p13, unpack(v3))
-				end
-
-				v16[2] = {}
-
-				return function() --[[ Line: 782 | Upvalues: v15 (ref), p13 (copy) ]]
-					table.remove(v15[2], table.find(v15[2], p13))
-				end
-			end
-		},
-		ProjectileImpactZap = {
-			On = function(p13) --[[ On | Line: 788 | Upvalues: v15 (copy), v16 (copy) ]]
-				local v1 = v15[3]
-
-				table.insert(v1, p13)
-
-				for v2, v3 in v16[3] do
-					task.spawn(p13, unpack(v3))
-				end
-
-				v16[3] = {}
-
-				return function() --[[ Line: 794 | Upvalues: v15 (ref), p13 (copy) ]]
-					table.remove(v15[3], table.find(v15[3], p13))
-				end
-			end
-		},
-		UpdateMapDataZap = {
-			On = function(p13) --[[ On | Line: 800 | Upvalues: v15 (copy), v16 (copy) ]]
-				local v1 = v15[4]
-
-				table.insert(v1, p13)
-
-				for v2, v3 in v16[4] do
-					task.spawn(p13, unpack(v3))
-				end
-
-				v16[4] = {}
-
-				return function() --[[ Line: 811 | Upvalues: v15 (ref), p13 (copy) ]]
-					table.remove(v15[4], table.find(v15[4], p13))
-				end
-			end
-		},
-		PlaceBlockEventZap = {
-			On = function(p13) --[[ On | Line: 817 | Upvalues: v15 (copy), v16 (copy) ]]
-				local v1 = v15[5]
-
-				table.insert(v1, p13)
-
-				for v2, v3 in v16[5] do
-					task.spawn(p13, unpack(v3))
-				end
-
-				v16[5] = {}
-
-				return function() --[[ Line: 823 | Upvalues: v15 (ref), p13 (copy) ]]
-					table.remove(v15[5], table.find(v15[5], p13))
-				end
-			end
-		},
-		BreakBlockEventZap = {
-			On = function(p13) --[[ On | Line: 829 | Upvalues: v15 (copy), v16 (copy) ]]
-				local v1 = v15[6]
-
-				table.insert(v1, p13)
-
-				for v2, v3 in v16[6] do
-					task.spawn(p13, unpack(v3))
-				end
-
-				v16[6] = {}
-
-				return function() --[[ Line: 835 | Upvalues: v15 (ref), p13 (copy) ]]
-					table.remove(v15[6], table.find(v15[6], p13))
-				end
-			end
-		},
-		EntityHealEventZap = {
-			On = function(p13) --[[ On | Line: 841 | Upvalues: v15 (copy), v16 (copy) ]]
-				local v1 = v15[7]
-
-				table.insert(v1, p13)
-
-				for v2, v3 in v16[7] do
-					task.spawn(p13, unpack(v3))
-				end
-
-				v16[7] = {}
-
-				return function() --[[ Line: 847 | Upvalues: v15 (ref), p13 (copy) ]]
-					table.remove(v15[7], table.find(v15[7], p13))
-				end
-			end
-		},
-		AddMatchEventCountdownZap = {
-			On = function(p13) --[[ On | Line: 853 | Upvalues: v15 (copy), v16 (copy) ]]
-				local v1 = v15[8]
-
-				table.insert(v1, p13)
-
-				for v2, v3 in v16[8] do
-					task.spawn(p13, unpack(v3))
-				end
-
-				v16[8] = {}
-
-				return function() --[[ Line: 862 | Upvalues: v15 (ref), p13 (copy) ]]
-					table.remove(v15[8], table.find(v15[8], p13))
-				end
-			end
-		},
-		KitsUpdateEventZap = {
-			On = function(p13) --[[ On | Line: 868 | Upvalues: v15 (copy), v16 (copy) ]]
-				local v1 = v15[9]
-
-				table.insert(v1, p13)
-
-				for v2, v3 in v16[9] do
-					task.spawn(p13, unpack(v3))
-				end
-
-				v16[9] = {}
-
-				return function() --[[ Line: 874 | Upvalues: v15 (ref), p13 (copy) ]]
-					table.remove(v15[9], table.find(v15[9], p13))
-				end
-			end
-		},
-		FetchMapDataFuncZap = {
-			Call = function() --[[ Call | Line: 880 | Upvalues: alloc (copy), v1 (ref), v5 (ref), v17 (ref), v16 (copy) ]]
-				alloc(1)
-				buffer.writeu8(v1, v5, 0)
-				v17 = v17 + 1
-				v17 = v17 % 256
-
-				if not v16[10][v17] then
-					alloc(1)
-					buffer.writeu8(v1, v5, v17)
-					v16[10][v17] = coroutine.running()
-
-					return coroutine.yield()
-				end
-
-				v17 = v17 - 1
-				error("Zap has more than 256 calls awaiting a response, and therefore this packet has been dropped")
-			end
-		}
-	}
+local function v122() -- line: 108
 end
 
-error("Cannot use the client module on the server!")
+return (table.freeze({
+    SendEvents = v122,
+    EntityDamageEventZap = table.freeze({
+        On = v122
+    }),
+    PickupItemEventZap = table.freeze({
+        On = v122
+    }),
+    ProjectileLaunchZap = table.freeze({
+        On = v122
+    }),
+    ProjectileImpactZap = table.freeze({
+        On = v122
+    }),
+    UpdateMapDataZap = table.freeze({
+        On = v122
+    }),
+    PlaceBlockEventZap = table.freeze({
+        On = v122
+    }),
+    BreakBlockEventZap = table.freeze({
+        On = v122
+    }),
+    EntityHealEventZap = table.freeze({
+        On = v122
+    }),
+    AddMatchEventCountdownZap = table.freeze({
+        On = v122
+    }),
+    KitsUpdateEventZap = table.freeze({
+        On = v122
+    }),
+    FetchMapDataFuncZap = table.freeze({
+        Call = v122
+    })
+}))
