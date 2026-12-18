@@ -75,7 +75,7 @@ local Kits = {
 }
 
 do
-    Client:OnEvent('AngelProgress', function(prog)
+    Client:Get('AngelProgress'):Connect(function(prog)
         Kits.angelProgress = prog.newProgress
     end)
 end
