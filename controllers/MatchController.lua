@@ -12,14 +12,13 @@ do
 end
 
 local timer
-local function getTimerTxt(text)
-    return text:match('^%d%d:%d%d$') ~= nil
-end
-
-for _, v in lplr:WaitForChild('PlayerGui'):FindFirstChild('TopBarAppGui'):FindFirstChild('TopBarApp'):GetDescendants() do
-    if v:IsA('TextLabel') and getTimerTxt(v.Text) then
+for _, v in lplr:WaitForChild('PlayerGui'):FindFirstChild('TopBarStatsGui'):FindFirstChild('TopBarStatsScroller'):FindFirstChild('TopBarStats'):FindFirstChild('MatchStats'):GetDescendants() do
+    if v:IsA('TextLabel') and v.Text:match('^%d%d:%d%d$') then
         if not timer or (timer and (v.AbsolutePosition.X > timer.AbsolutePosition.X)) then
             timer = v
+			matchState = 1
+
+			break
         end
     end
 end
@@ -56,7 +55,7 @@ task.spawn(function()
 end)
 
 do
-    Client:Get('MatchEndEvent'):Connect(function(table)
+    Client:Get('MatchEndEvent'):Connect(function()
         matchController.matchState = 2
     end)
 end
