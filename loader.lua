@@ -5,7 +5,7 @@ end
 local HttpService = cloneref(game:GetService('HttpService'))
 local function wipeFiles(old, new)
     local suc, res = pcall(function() return HttpService:JSONDecode(game:HttpGet('https://api.github.com/repos/stxxv/BedwarsDeps/compare/'..old..'...'..new)).files end)
-    if not suc or res then
+    if not suc or type(res) ~= 'table' then
         return
     end
 
