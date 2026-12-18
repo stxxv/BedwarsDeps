@@ -6,7 +6,6 @@ local HttpService = cloneref(game:GetService('HttpService'))
 local function wipeFiles(old, new)
     local suc, res = HttpService:JSONDecode(game:HttpGet('https://api.github.com/repos/stxxv/BedwarsDeps/compare/'..old..'...'..new)).files
     if not suc or res then
-        warn('[COMPILER]: Compare failed (history likely rewritten); skipping diff wipe.')
         return
     end
 
