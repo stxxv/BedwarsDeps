@@ -4,9 +4,13 @@ end
 
 local HttpService = cloneref(game:GetService('HttpService'))
 local function wipeFiles(old, new)
-    local changes = HttpService:JSONDecode(game:HttpGet('https://api.github.com/repos/stxxv/BedwarsDeps/compare/'..old..'...'..new)).files
+    local suc, res = HttpService:JSONDecode(game:HttpGet('https://api.github.com/repos/stxxv/BedwarsDeps/compare/'..old..'...'..new)).files
+    if not suc or res then
+        warn('[COMPILER]: Compare failed (history likely rewritten); skipping diff wipe.')
+        return
+    end
 
-    for _, d in changes do
+    for _, d in res do
         for _, v in {d.filename, d.previous_filename} do
             if v then
                 local time = os.clock()
